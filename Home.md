@@ -18,5 +18,6 @@ Backend code would be executed on Workers ({Shared,Service}Workers). They won't 
 
 The bridge component is an helper to facilitate the communication between these 'capsules', ie between the iframes, Workers, ui thread. It is fully async, exposes Promises on both side and uses postMessages under the hood.
 
+## Goal of this repository - experimentation
 
-
+The goal of this repository is _not_ to perfectly retrofit the fm application to match the new architecture. Instead, it is a playground for experimentation to validate 2 key points of this architecture: the memory gain when killing some backend code and the effect of RenderCache on perceived performance.
