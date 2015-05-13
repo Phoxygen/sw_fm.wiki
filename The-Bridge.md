@@ -24,4 +24,4 @@ A client can disconnect with the disconnect() method. It unregisters itself from
 
 `server.js` represents a Server. Creating a server is done by calling `new Server(contractName, version, methods)`. The server then registers itself to the smuggler and is given a list of clients (a list of channel names that can be used to communicate with a client in fact) that have previously registered for this contract. It then send the 'connected' event to every client (and they will start to make requests).
 
-
+The server can be disconnected by the smuggler. The server then send a 'disconnected' even to every client.
