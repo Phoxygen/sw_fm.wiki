@@ -12,12 +12,15 @@ This repository contains the experiment of fitting an app to the new architectur
 
 As a quick and very incomplete summary (see the gaia architecture for a better overview), we want to separate apps into 2 parts: frontend code and backend code. 
 
-Frontend code is on the main thread and responsible for all the display stuff. It has access to the DOM and the regular apis an app/website has. Frontend code might be separated into views that would be in iframe (see [This part of the new architecture](https://wiki.mozilla.org/Gaia/Architecture_Proposal#Front-End) ). It executes into the window thread
+*Frontend* code is on the main thread and responsible for all the display stuff. It has access to the DOM and the regular apis an app/website has. Frontend code might be separated into views that would be in iframe (see [This part of the new architecture](https://wiki.mozilla.org/Gaia/Architecture_Proposal#Front-End) ). It executes into the window thread
 
-Backend code would be executed on Workers ({Shared,Service}Workers). They won't have any access to the dom, but won't block the ui thread either (again, see the corresponding part on the gaia architecture proposal). They will be started/stopped by the system according to some heuristics (app goes to background, system is low on memory...) to claim resources such as memory, cpu time, power consuption.
+*Backend* code would be executed on Workers ({Shared,Service}Workers). They won't have any access to the dom, but won't block the ui thread either (again, see the corresponding part on the gaia architecture proposal). They will be started/stopped by the system according to some heuristics (app goes to background, system is low on memory...) to claim resources such as memory, cpu time, power consuption.
 
-The bridge component is an helper to facilitate the communication between these 'capsules', ie between the iframes, Workers, ui thread. It is fully async, exposes Promises on both side and uses postMessages under the hood.
+*The bridge* component is an helper to facilitate the communication between these 'capsules', ie between the iframes, Workers, ui thread. It is fully async, exposes Promises on both side and uses postMessages under the hood.
 
 ## Goal of this repository - experimentation
 
-The goal of this repository is _not_ to perfectly retrofit the fm application to match the new architecture. Instead, it is a playground for experimentation to validate 2 key points of this architecture: the memory gain when killing some backend code and the effect of RenderCache on perceived performance.
+The goal of this repository is _not_ to perfectly retrofit the fm application to match the new architecture. Instead, it is a playground for experimentation to validate 2 key points of this architecture: 
+
+- the memory gain when killing some backend code
+- the effect of RenderCache on perceived performance.
