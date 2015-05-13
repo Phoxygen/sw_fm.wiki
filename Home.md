@@ -26,12 +26,19 @@ As a quick and very incomplete summary (see the gaia architecture for a better o
 
 The goal of this repository is _not_ to perfectly retrofit the fm application to match the new architecture. Instead, it is a playground for experimentation to validate 2 key points of this architecture: 
 
-- the memory gain when killing some backend code
+- the memory gain when killing some backend code, and the effect on UX when restarting it.
 - the effect of RenderCache on perceived performance.
 
 ### Memory gain when killing a server
 
 The server we're going to experiment this on is the 'logic' server. It is easy to work on it because it is an iframe, so killing it is just a matter of removing it from the DOM.
+
+As the time of this writing, killing and recreating the iframe is done on the onvisibilitychange of the app (so when it goes to background/foreground). The iframe is correctly killed when going to background and correctly recreated when going back to foreground, but after this, a great part of the logicAPI does not work any more
+
+The gain on memory can be measured by running:
+```bash
+watch adb shell b2g-procrank
+```
 
 ### RenderCache
 
