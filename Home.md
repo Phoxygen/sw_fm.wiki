@@ -28,3 +28,13 @@ The goal of this repository is _not_ to perfectly retrofit the fm application to
 
 - the memory gain when killing some backend code
 - the effect of RenderCache on perceived performance.
+
+### Memory gain when killing a server
+
+The server we're going to experiment this on is the 'logic' server. It is easy to work on it because it is an iframe, so killing it is just a matter of removing it from the DOM.
+
+### RenderCache
+
+The RenderCache can be used by calling `logicAPI.savePage()` on the web console. It will save the current dom. Next time this url is accessed, the page will be fetched from the cache instead of from the network/re-contructed by some js code.
+
+Actual problem: FetchEvent do not fire for app:// url, which makes this not working on a real app.
