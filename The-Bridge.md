@@ -2,6 +2,8 @@ The bridge is one of the main component of this architecture. It's role is to li
 
 The code can be found it app/bridge. It has 3 components: `client.js`, `server.js`, `smuggler.js`.
 
+This implementation is **not** the final implementation of the bridge. This implementation can be found here: https://github.com/gaia-components/threads. The concepts are basically the same. Servers are called service and smuggler is called 'manager'. The Readme on this project is probably a lot better than this wiki page btw :-)
+
 ## the Client
 
 `client.js` abstract the logic for a client. Creating a new client is done handily by calling `new Client(contractName)`. The client will then register itself to the smuggler and receive (to the 'connected' event) a ref to a communication channel toward the server. Once it receives this channel, it also receives the prototype to implement (see `ClientInternal.prototype.createPrototype` in `client.js`).
@@ -25,3 +27,7 @@ A client can disconnect with the disconnect() method. It unregisters itself from
 `server.js` represents a Server. Creating a server is done by calling `new Server(contractName, version, methods)`. The server then registers itself to the smuggler and is given a list of clients (a list of channel names that can be used to communicate with a client in fact) that have previously registered for this contract. It then send the 'connected' event to every client (and they will start to make requests).
 
 The server can be disconnected by the smuggler. The server then send a 'disconnected' even to every client.
+
+## The smuggler
+
+`smuggler.js` contains what we call the smuggler.
