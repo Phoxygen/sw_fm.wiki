@@ -46,4 +46,4 @@ watch adb shell b2g-procrank
 
 The RenderCache can be used by calling `logicAPI.savePage()` on the web console. It will save the current dom. Next time this url is accessed, the page will be fetched from the cache instead of from the network/re-contructed by some js code.
 
-Actual problem: FetchEvent do not fire for app:// url, which makes this not working on a real app.
+Actual problem: FetchEvent do not fire for app:// url, which makes this not working on a real app. I've linked to the bug on the config page, but haven't tested the attached patch.
