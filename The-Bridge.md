@@ -30,4 +30,4 @@ The server can be disconnected by the smuggler. The server then send a 'disconne
 
 ## The smuggler
 
-`smuggler.js` contains what we call the smuggler.
+The Smuggler acts as a middleman between the Client and the Server. It listens for newly created clients and will attempt to pair it to a known service. If the requested service isn't running it will spin one up.
