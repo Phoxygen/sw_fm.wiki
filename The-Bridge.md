@@ -18,6 +18,7 @@ myClient.unleashTheAwesomeness(params)
   .then((value) => displayTheAwesome(value));
 ```
 
+A client can disconnect with the disconnect() method. It unregisters itself from the smuggler and the server and stops calling them, but records all the call instead. If it is reconnected (by calling `connect`), it will send back every recorded calls. So no call is lost.
 
 ## the Server
 
