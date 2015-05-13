@@ -14,6 +14,9 @@ As a quick and very incomplete summary (see the gaia architecture for a better o
 
 Frontend code is on the main thread and responsible for all the display stuff. It has access to the DOM and the regular apis an app/website has. Frontend code might be separated into views that would be in iframe (see [This part of the new architecture](https://wiki.mozilla.org/Gaia/Architecture_Proposal#Front-End) ). It executes into the window thread
 
-Backend code would be executed on Workers ({Shared,Service}Workers). They won't have any access to the dom, but won't block the ui thread either (again, see the corresponding part on the gaia architecture proposal).
+Backend code would be executed on Workers ({Shared,Service}Workers). They won't have any access to the dom, but won't block the ui thread either (again, see the corresponding part on the gaia architecture proposal). They will be started/stopped by the system according to some heuristics (app goes to background, system is low on memory...) to claim resources such as memory, cpu time, power consuption.
 
 The bridge component is an helper to facilitate the communication between these 'capsules', ie between the iframes, Workers, ui thread. It is fully async, exposes Promises on both side and uses postMessages under the hood.
+
+
+
