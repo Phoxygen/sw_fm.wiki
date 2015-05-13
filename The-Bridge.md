@@ -1,3 +1,21 @@
 The bridge is one of the main component of this architecture. It's role is to link servers to their client and setup messaging system between them. It basically abstract postMessages and also serves as a dependency injection mechanism.
 
-The code can be found it app/bridge.
+The code can be found it app/bridge. It has 3 components: `client.js`, `server.js`, `smuggler.js`.
+
+## the Client
+
+`client.js` abstract the logic for a client. Creating a new client is done handily by calling `new Client(contractName)`. The client will then register itself to the smuggler and receive a ref to a communication channel toward the server. Once it receives this channel, it also receives the prototype to implement (see `ClientInternal.prototype.createPrototype` in `client.js`).
+
+All this process is async, but it does not mean you cannot start to call methods on the client as soon as you have a ref to it. You can perfectly do so: these calls are recorded and will be transmitted if/when the server is available (see `RemotePrototype.prototype.invoke` in `client.js`).
+
+All requests are wrapped into promises that will resolve once the server has finished its work.
+
+NB: All the communication are done with BroadcastChannel.postMessage method. This cannot transmit promises, they are just wrappers around an async response. Request are identified with a unique id. Promises that wraps these requests are store in the `waitings` array. As soon as the server respond with a packet with the same uuid as a request and with a result, the corresponding promise is resolved with this value. So all call client-side would look like:
+
+```javascript
+var myClient = new Client('awesome-contract');
+myClient.unleashTheAwesomeness(params)
+  .then((value) => displayTheAwesome(value));
+```
+
+
