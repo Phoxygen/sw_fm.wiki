@@ -4,7 +4,7 @@ The code can be found it app/bridge. It has 3 components: `client.js`, `server.j
 
 ## the Client
 
-`client.js` abstract the logic for a client. Creating a new client is done handily by calling `new Client(contractName)`. The client will then register itself to the smuggler and receive a ref to a communication channel toward the server. Once it receives this channel, it also receives the prototype to implement (see `ClientInternal.prototype.createPrototype` in `client.js`).
+`client.js` abstract the logic for a client. Creating a new client is done handily by calling `new Client(contractName)`. The client will then register itself to the smuggler and receive (to the 'connected' event) a ref to a communication channel toward the server. Once it receives this channel, it also receives the prototype to implement (see `ClientInternal.prototype.createPrototype` in `client.js`).
 
 All this process is async, but it does not mean you cannot start to call methods on the client as soon as you have a ref to it. You can perfectly do so: these calls are recorded and will be transmitted if/when the server is available (see `RemotePrototype.prototype.invoke` in `client.js`).
 
@@ -17,5 +17,10 @@ var myClient = new Client('awesome-contract');
 myClient.unleashTheAwesomeness(params)
   .then((value) => displayTheAwesome(value));
 ```
+
+
+## the Server
+
+`server.js` represents a Server. Creating a server is done by calling `new Server(contractName, version, methods)`. The server then registers itself to the smuggler and is given a list of clients (a list of channel names that can be used to communicate with a client in fact) that have previously registered for this contract. It then send the 'connected' event to every client (and they will start to make requests).
 
 
