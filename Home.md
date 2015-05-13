@@ -18,6 +18,8 @@ As a quick and very incomplete summary (see the gaia architecture for a better o
 
 **The bridge** component is an helper to facilitate the communication between these 'capsules', ie between the iframes, Workers, ui thread. It is fully async, exposes Promises on both side and uses postMessages under the hood.
 
+**The different level of caching** that are described in this architecture page leverage ServiceWorkers to act as a proxy and serve cached results (computed result, offline resources, pre-rendered HTML...) when it is relevant.
+
 ## Goal of this repository - experimentation
 
 The goal of this repository is _not_ to perfectly retrofit the fm application to match the new architecture. Instead, it is a playground for experimentation to validate 2 key points of this architecture: 
