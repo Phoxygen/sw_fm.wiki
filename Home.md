@@ -1,5 +1,7 @@
 This repository contains the experiment of fitting an app to the new architecture of gaia.
 
+This page contains all the general information about this project. You can also get started by [[building your gecko and installing the app|Gecko-and-gaia-config]], see a general description of [[the file structure|File-Hierarchy-of-the-app]] to show yourself around or read an introduction to [[the bridge|The-Bridge]].
+
 ## Preliminary reading
 
 [The new Gaia architecture proposal](https://wiki.mozilla.org/Gaia/Architecture_Proposal)
