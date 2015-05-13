@@ -2,6 +2,7 @@ A custom nightly gecko needs to be built with these patches:
 
 - https://bugzilla.mozilla.org/show_bug.cgi?id=1161288 : allows a serviceworkers to run in an fxOS app
 - https://bugzilla.mozilla.org/show_bug.cgi?id=1161684 : allows a fetchevent to be triggered for app:// requests
+- https://bugzilla.mozilla.org/show_bug.cgi?id=1132436 : avoid a bug when using promise in serviceworkers
 - this pref patch:
 ```diff
 From: Augustin Trancart <augustin.trancart@gmail.com>
@@ -24,5 +25,5 @@ diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
 +pref("network.disable.ipc.security", true);
  #endif
 ```
-- Also this patch for promises with service workers: https://www.dropbox.com/s/srscbavn7sd20mr/service-worker-patch?dl=0
+
 
