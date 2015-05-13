@@ -6,6 +6,8 @@ This repository contains the experiment of fitting an app to the new architectur
 
 [Promise, a new technology of ECMAScript6](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Promise.jsm/Promise)
 
+[BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API)
+
 [Service Worker page on MDN](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorker)
 
 ## General principle of the new architecture
